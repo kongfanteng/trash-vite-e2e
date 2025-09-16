@@ -1,8 +1,14 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from '@playwright/test'
 
-// See here how to get started:
-// https://playwright.dev/docs/intro
-test('visits the app root url', async ({ page }) => {
-  await page.goto('/');
-  await expect(page.locator('h1')).toHaveText('You did it!');
+test('测试计数功能', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: '计数' }).click()
+  await page.getByRole('button', { name: '计数' }).click()
+  await page.getByRole('link', { name: 'About' }).click()
+  await expect(page.getByTestId('counter-count')).toHaveText('2')
+  await page.goBack()
+  await page.getByRole('button', { name: '计数' }).click()
+  await page.getByRole('button', { name: '计数' }).click()
+  await page.getByRole('link', { name: 'About' }).click()
+  await expect(page.getByTestId('counter-count')).toHaveText('4')
 })

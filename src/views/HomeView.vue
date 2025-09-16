@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import TheWelcome from '../components/TheWelcome.vue'
+import { useCounterStore } from '@/stores/counter'
+const counterStore = useCounterStore()
 </script>
 
 <template>
   <main>
-    <TheWelcome />
+    <button @click="counterStore.increment">计数</button>
   </main>
 </template>
